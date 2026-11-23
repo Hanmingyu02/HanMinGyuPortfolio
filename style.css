@@ -681,3 +681,5 @@ main > section > .section-heading .eyebrow,
 .rag-evaluation .storage-table td { white-space: normal; }
 .rag-evaluation .storage-table th { min-width: 105px; }
 .rag-evaluation .rag-conclusion { padding: 16px 18px; border-left: 2px solid #777; background: #f6f6f6; }
+
+.project-contribution { font-weight: 700; white-space: nowrap; }

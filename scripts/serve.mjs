@@ -9,7 +9,7 @@ http.createServer(async(req,res)=>{try{
  if(pathname==='/'){res.writeHead(302,{Location:site.base+'/'});res.end();return;}
  if(!pathname.startsWith(site.base+'/'))throw new Error('Not found');
  let path=resolve(root,'.'+pathname.slice(site.base.length));
- if(!path.startsWith(root+sep))throw new Error('Not found');
+ if(path!==root&&!path.startsWith(root+sep))throw new Error('Not found');
  if((await stat(path)).isDirectory())path=resolve(path,'index.html');
  const data=await readFile(path);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream'});res.end(data);
  }catch{res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});res.end(await readFile(resolve(root,'404.html')));}
