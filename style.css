@@ -708,31 +708,58 @@ main > section > .section-heading .eyebrow,
 #experience .internship-period { margin-bottom: 0; }
 #experience .experience-list { margin-top: 20px; }
 
-/* Frosted surfaces on the homepage only; preserve opaque fallbacks. */
-body:has(main > .profile-intro) {
- background:
-  radial-gradient(ellipse 620px 360px at 26% 85px, #dbe4ef 0, transparent 76%),
-  radial-gradient(ellipse 440px 250px at 71% 160px, #e5e7ed 0, transparent 74%),
-  var(--bg);
+/* Shared glass surfaces across the homepage and project details. */
+:root {
+ --glass-wash: #e1e9f4;
+ --glass-warm: #ece8e4;
+ --glass-light: rgb(255 255 255 / 79%);
+ --glass-clear: rgb(255 255 255 / 49%);
+ --glass-edge: rgb(255 255 255 / 93%);
+ --glass-shadow: 0 10px 26px rgb(35 53 74 / 6%), 0 0 0 1px rgb(42 57 77 / 9%);
 }
-body:has(main > .profile-intro) #experience {
+body {
  background:
-  radial-gradient(ellipse at 12% 33%, #dce5ef 0, transparent 59%),
-  radial-gradient(ellipse at 87% 71%, #ece7e3 0, transparent 54%),
-  var(--section-bg);
+  radial-gradient(ellipse 620px 440px at 23% 92px, var(--glass-wash), transparent 80%),
+  radial-gradient(ellipse 520px 340px at 84% 270px, var(--glass-warm), transparent 82%),
+  linear-gradient(148deg, #edf0f4, #f4f3f2 54%, #edf0f4);
 }
+main > section[id], .case-study > section {
+ background:
+  radial-gradient(ellipse at 5% 12%, var(--glass-wash), transparent 70%),
+  radial-gradient(ellipse at 96% 78%, var(--glass-warm), transparent 71%),
+  var(--section-bg, transparent);
+}
+.case-study > section { background-size: 100% min(100%, 1200px); background-repeat: no-repeat; }
 @supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
- .profile-intro, #experience > .internship-card {
-  background: linear-gradient(155deg, rgb(255 255 255 / 82%), rgb(255 255 255 / 53%));
-  border-color: rgb(255 255 255 / 93%);
-  box-shadow: 0 10px 30px rgb(35 53 74 / 6%), 0 0 0 1px rgb(42 57 77 / 8%);
+ main :is(.profile-intro, .internship-card, .project-grid .project-card,
+  .education-list .education-card, .certification-card, .award-card,
+  .detail-metrics .metric, .tech-decision, .demo-video, .not-found) {
+  background: linear-gradient(155deg, var(--glass-light), var(--glass-clear));
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
  }
+ /* Inset cards share the tint without stacking another compositor blur. */
+ main :is(.project-card .metric, .project-card .card-highlights,
+  .project-card .card-source, .key-validation, .rag-evaluation .rag-conclusion,
+  .media .image-open:not(.architecture-dark .image-open)) {
+  background: linear-gradient(145deg, rgb(255 255 255 / 63%), rgb(229 236 245 / 48%));
+  border-color: rgb(123 139 161 / 22%);
+ }
+ .internship-card .experience-card {
+  background: linear-gradient(145deg, rgb(255 255 255 / 52%), rgb(255 255 255 / 16%));
+ }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
- body:has(main > .profile-intro), body:has(main > .profile-intro) #experience { background: var(--bg); }
- .profile-intro, #experience > .internship-card {
+ body { background: var(--bg); }
+ main > section[id], .case-study > section { background: var(--section-bg, transparent); }
+ main :is(.profile-intro, .internship-card, .project-grid .project-card,
+  .education-list .education-card, .certification-card, .award-card,
+  .detail-metrics .metric, .tech-decision, .demo-video, .not-found,
+  .project-card .metric, .project-card .card-highlights, .project-card .card-source,
+  .key-validation, .rag-evaluation .rag-conclusion, .internship-card .experience-card,
+  .media .image-open:not(.architecture-dark .image-open)) {
   background: #fff; border-color: #dedede; box-shadow: none;
   -webkit-backdrop-filter: none; backdrop-filter: none;
  }
