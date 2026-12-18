@@ -707,3 +707,33 @@ main > section > .section-heading .eyebrow,
 #experience .internship-profile { margin-bottom: 0; }
 #experience .internship-period { margin-bottom: 0; }
 #experience .experience-list { margin-top: 20px; }
+
+/* Frosted surfaces on the homepage only; preserve opaque fallbacks. */
+body:has(main > .profile-intro) {
+ background:
+  radial-gradient(ellipse 620px 360px at 26% 85px, #dbe4ef 0, transparent 76%),
+  radial-gradient(ellipse 440px 250px at 71% 160px, #e5e7ed 0, transparent 74%),
+  var(--bg);
+}
+body:has(main > .profile-intro) #experience {
+ background:
+  radial-gradient(ellipse at 12% 33%, #dce5ef 0, transparent 59%),
+  radial-gradient(ellipse at 87% 71%, #ece7e3 0, transparent 54%),
+  var(--section-bg);
+}
+@supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+ .profile-intro, #experience > .internship-card {
+  background: linear-gradient(155deg, rgb(255 255 255 / 82%), rgb(255 255 255 / 53%));
+  border-color: rgb(255 255 255 / 93%);
+  box-shadow: 0 10px 30px rgb(35 53 74 / 6%), 0 0 0 1px rgb(42 57 77 / 8%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+ }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+ body:has(main > .profile-intro), body:has(main > .profile-intro) #experience { background: var(--bg); }
+ .profile-intro, #experience > .internship-card {
+  background: #fff; border-color: #dedede; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+ }
+}
