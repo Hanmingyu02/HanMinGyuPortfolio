@@ -9,7 +9,9 @@ assert.equal((home.match(/class="award-card"/g)||[]).length,5);
 assert(home.includes(internship.focus));
 assert(home.indexOf('86.33% → 95.00%') < home.indexOf('실종·목격 제보와 입양 정보를 연결하는'));
 assert.equal((home.match(/class="experience-card"/g)||[]).length,3);
-for (const line of internship.quickSummary) assert(home.includes(line));
+assert(home.includes('<header class="home-contents">'));
+assert(!home.includes('internship-quick-summary'));
+for (const x of experiences) assert(home.includes(`<p>${x.summary}</p>`));
 assert(!home.includes('기여도 약'));
 for (const p of projects) assert(home.includes(p.cardImpact));
 

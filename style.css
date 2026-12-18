@@ -689,8 +689,21 @@ main > section > .section-heading .eyebrow,
 .profile-intro .profile-focus { font-size: 13px; font-weight: 650; margin: 3px 0 6px; line-height: 1.55; }
 .profile-intro .profile-project-row { flex-wrap: wrap; justify-content: flex-start; gap: 0 7px; }
 .profile-intro .profile-project-impact { font-weight: 450; }
-.internship-quick-summary { margin: 0; padding-left: 1.15em; display: grid; gap: 4px; font-size: 14px; }
 .project-card .project-info .meta { margin-bottom: 12px; }
 .card-featured-metric { margin: 0 0 14px; }
 .card-featured-metric .metric p { font-size: 12px; }
 .detail-role { font-size: 13px; margin: 0 0 14px; }
+
+/* Desktop home only: keep the navigation beside the first heading, not in a floating card. */
+@media (min-width: 801px) {
+ header.home-contents { top: var(--contents-top, 34px); transform: none; }
+ header.home-contents .header-inner {
+  gap: 10px; padding: 0; background: transparent; border: 0;
+  border-radius: 0; box-shadow: none;
+ }
+ header.home-contents .nav-label { color: #555; }
+ header.home-contents nav a.active { background: #e7e7e7; color: #161616; font-weight: 700; }
+}
+#experience .internship-profile { margin-bottom: 0; }
+#experience .internship-period { margin-bottom: 0; }
+#experience .experience-list { margin-top: 20px; }

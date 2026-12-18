@@ -22,11 +22,22 @@ if(sections.length){
  let pendingTarget=null;
  let pendingTimer;
  let frame=0;
+ const contents=document.querySelector('.home-contents');
+ const firstHeading=document.querySelector('#experience .section-heading h2');
+ const desktop=window.matchMedia('(min-width: 801px)');
+ function alignContents(){
+  if(!contents||!firstHeading||!desktop.matches)return;
+  const gap=24;
+  const maxTop=Math.max(gap,window.innerHeight-contents.offsetHeight-gap);
+  const top=Math.min(maxTop,Math.max(gap,Math.round(firstHeading.getBoundingClientRect().top)));
+  contents.style.setProperty('--contents-top',top+'px');
+ }
  const anchorOffset=section=>(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+(parseFloat(getComputedStyle(section).scrollMarginTop)||0);
  function setActive(id){links.forEach(link=>{const active=link.hash==='#'+id;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}
  function releaseTarget(){pendingTarget=null;clearTimeout(pendingTimer);scheduleUpdate();}
  function update(){
   frame=0;
+  alignContents();
   if(pendingTarget){
    setActive(pendingTarget.id);
    if(Math.abs(pendingTarget.getBoundingClientRect().top-anchorOffset(pendingTarget))>3)return;
@@ -52,6 +63,7 @@ if(sections.length){
  window.addEventListener('touchstart',releaseTarget,{passive:true});
  window.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))releaseTarget();});
  window.addEventListener('load',scheduleUpdate);
+ document.fonts?.ready.then(scheduleUpdate);
  scheduleUpdate();
 }
 
