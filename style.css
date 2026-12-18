@@ -707,13 +707,3 @@ main > section > .section-heading .eyebrow,
 #experience .internship-profile { margin-bottom: 0; }
 #experience .internship-period { margin-bottom: 0; }
 #experience .experience-list { margin-top: 20px; }
-
-/* One clear primary link, keeping the other homepage projects as text links. */
-.profile-intro .profile-featured-project {
- display: inline-flex; min-height: 44px; padding: 8px 12px;
- gap: 0 9px; border-radius: 8px; background: #edf2f8; color: #23364e;
- box-shadow: inset 0 0 0 1px #d4dfeb;
- font-size: 12px; font-weight: 700; text-decoration: none;
-}
-.profile-intro .profile-featured-project .profile-featured-name { color: #536580; font-size: 11px; }
-.profile-intro .profile-featured-project:hover { background: #e2eaf4; text-decoration: none; }

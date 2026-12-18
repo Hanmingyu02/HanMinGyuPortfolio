@@ -14,8 +14,6 @@ assert(!home.includes('internship-quick-summary'));
 for (const x of experiences) assert(home.includes(`<p>${x.summary}</p>`));
 assert(!home.includes('기여도 약'));
 for (const p of projects) assert(home.includes(p.cardImpact));
-assert.equal((home.match(/class="profile-project-row profile-featured-project"/g)||[]).length,1);
-assert(home.includes(`class="profile-project-row profile-featured-project" href="${site.base}/projects/luno/"`));
 
 assert.equal(new Set(awards.map(a=>a[0]+a[3])).size,5);
 for(const p of projects){const page=await readFile(`dist/projects/${p.slug}/index.html`,'utf8');for(let j=0;j<10;j++)assert(page.includes(`id="part-${j}"`));assert(page.includes(p.summary));assert(page.includes(`기여도 약 ${p.contribution}%`));assert(page.includes('rel="canonical"'));}
