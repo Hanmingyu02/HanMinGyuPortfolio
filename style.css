@@ -683,3 +683,14 @@ main > section > .section-heading .eyebrow,
 .rag-evaluation .rag-conclusion { padding: 16px 18px; border-left: 2px solid #777; background: #f6f6f6; }
 
 .project-contribution { font-weight: 700; white-space: nowrap; }
+
+/* Give the role and evidence priority without changing the existing palette. */
+.profile-intro .profile-fields { font-size: 15px; font-weight: 650; margin: 8px 0 4px; }
+.profile-intro .profile-focus { font-size: 13px; font-weight: 650; margin: 3px 0 6px; line-height: 1.55; }
+.profile-intro .profile-project-row { flex-wrap: wrap; justify-content: flex-start; gap: 0 7px; }
+.profile-intro .profile-project-impact { font-weight: 450; }
+.internship-quick-summary { margin: 0; padding-left: 1.15em; display: grid; gap: 4px; font-size: 14px; }
+.project-card .project-info .meta { margin-bottom: 12px; }
+.card-featured-metric { margin: 0 0 14px; }
+.card-featured-metric .metric p { font-size: 12px; }
+.detail-role { font-size: 13px; margin: 0 0 14px; }
