@@ -708,28 +708,13 @@ main > section > .section-heading .eyebrow,
 #experience .internship-period { margin-bottom: 0; }
 #experience .experience-list { margin-top: 20px; }
 
-/* Shared glass surfaces across the homepage and project details. */
+/* Glass is confined to cards; section fills stay uniform across the full viewport. */
 :root {
- --glass-wash: #e1e9f4;
- --glass-warm: #ece8e4;
- --glass-light: rgb(255 255 255 / 79%);
- --glass-clear: rgb(255 255 255 / 49%);
+ --glass-light: rgb(255 255 255 / 82%);
+ --glass-clear: rgb(233 239 247 / 53%);
  --glass-edge: rgb(255 255 255 / 93%);
  --glass-shadow: 0 10px 26px rgb(35 53 74 / 6%), 0 0 0 1px rgb(42 57 77 / 9%);
 }
-body {
- background:
-  radial-gradient(ellipse 620px 440px at 23% 92px, var(--glass-wash), transparent 80%),
-  radial-gradient(ellipse 520px 340px at 84% 270px, var(--glass-warm), transparent 82%),
-  linear-gradient(148deg, #edf0f4, #f4f3f2 54%, #edf0f4);
-}
-main > section[id], .case-study > section {
- background:
-  radial-gradient(ellipse at 5% 12%, var(--glass-wash), transparent 70%),
-  radial-gradient(ellipse at 96% 78%, var(--glass-warm), transparent 71%),
-  var(--section-bg, transparent);
-}
-.case-study > section { background-size: 100% min(100%, 1200px); background-repeat: no-repeat; }
 @supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
  main :is(.profile-intro, .internship-card, .project-grid .project-card,
   .education-list .education-card, .certification-card, .award-card,
@@ -752,8 +737,6 @@ main > section[id], .case-study > section {
  }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
- body { background: var(--bg); }
- main > section[id], .case-study > section { background: var(--section-bg, transparent); }
  main :is(.profile-intro, .internship-card, .project-grid .project-card,
   .education-list .education-card, .certification-card, .award-card,
   .detail-metrics .metric, .tech-decision, .demo-video, .not-found,
